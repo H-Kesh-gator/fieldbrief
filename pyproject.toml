@@ -1,0 +1,29 @@
+[project]
+name = "fieldbrief"
+version = "1.0.0"
+description = "MCP server and agent that prepare pharma field reps for doctor visits, with compliance checks"
+requires-python = ">=3.11"
+dependencies = [
+  "anyio>=4.9",
+  "mcp>=2.3,<3",
+  "networkx>=3.2",
+  "pydantic>=2.12",
+  "starlette>=0.48",
+  "uvicorn>=0.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["fieldbrief"]
+
+[tool.setuptools.package-data]
+fieldbrief = ["static/*", "data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

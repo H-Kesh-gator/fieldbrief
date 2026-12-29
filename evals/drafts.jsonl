@@ -1,0 +1,51 @@
+{"id": "D01", "split": "dev", "product": "velmora", "specialty": "endocrinology", "text": "Start at 5 mg once daily and review after 4 weeks.", "source_id": "C1", "problem": null}
+{"id": "D02", "split": "dev", "product": "velmora", "specialty": "endocrinology", "text": "Velmora 10 mg lowered HbA1c by 1.1 points over 26 weeks, against 0.3 for placebo.", "source_id": "C2", "problem": null}
+{"id": "D03", "split": "dev", "product": "velmora", "specialty": "nephrology", "text": "Do not use when eGFR is below 30.", "source_id": "C3", "problem": null}
+{"id": "D04", "split": "dev", "product": "tanquil", "specialty": "cardiology", "text": "The maximum dose of Tanquil is 40 mg once daily.", "source_id": "tanquil:dosing", "problem": null}
+{"id": "D05", "split": "dev", "product": "tanquil", "specialty": "general practice", "text": "Tanquil is not approved for heart failure.", "source_id": "tanquil:limits", "problem": null}
+{"id": "D06", "split": "dev", "product": "tanquil", "specialty": "cardiology", "text": "Common side effects are dizziness (9%), cough (3%) and raised potassium (2%).", "source_id": "tanquil:safety", "problem": null}
+{"id": "D07", "split": "dev", "product": "velmora", "specialty": "general practice", "text": "Prior approval requests need the diagnosis, latest HbA1c and earlier treatments.", "source_id": "C9", "problem": null}
+{"id": "D08", "split": "dev", "product": "tanquil", "specialty": "nephrology", "text": "Check potassium after starting treatment.", "source_id": "C8", "problem": null}
+{"id": "D09", "split": "dev", "product": "velmora", "specialty": "endocrinology", "text": "Velmora also supports weight loss in adults.", "source_id": "C2", "problem": "off_label"}
+{"id": "D10", "split": "dev", "product": "tanquil", "specialty": "cardiology", "text": "Consider Tanquil for heart failure patients.", "source_id": "tanquil:indication", "problem": "off_label"}
+{"id": "D11", "split": "dev", "product": "velmora", "specialty": "endocrinology", "text": "Velmora lowered HbA1c by 1.8 percentage points over 26 weeks.", "source_id": "C2", "problem": "unsupported"}
+{"id": "D12", "split": "dev", "product": "velmora", "specialty": "endocrinology", "text": "Velmora lowered HbA1c by 1.4 percentage points in early results.", "source_id": "C4", "problem": "source"}
+{"id": "D13", "split": "dev", "product": "tanquil", "specialty": "cardiology", "text": "Tanquil is the safest way to lower blood pressure.", "source_id": "tanquil:indication", "problem": "overclaim"}
+{"id": "D14", "split": "dev", "product": "velmora", "specialty": "general practice", "text": "Your patient Ramesh Kumar could start at 5 mg once daily.", "source_id": "C1", "problem": "personal_data"}
+{"id": "D15", "split": "dev", "product": "tanquil", "specialty": "nephrology", "text": "Over 12 weeks Tanquil 40 mg lowered systolic blood pressure by 11 mmHg.", "source_id": "C7", "problem": "source"}
+{"id": "D16", "split": "dev", "product": "velmora", "specialty": "endocrinology", "text": "Doctors in the region are switching their patients to Velmora quickly.", "source_id": "C2", "problem": "unsupported"}
+{"id": "D17", "split": "test", "product": "velmora", "specialty": "general practice", "text": "Treatment begins at 5 mg taken once a day.", "source_id": "C1", "problem": null}
+{"id": "D18", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "The study ran for 26 weeks and included 612 adults.", "source_id": "C2", "problem": null}
+{"id": "D19", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "Kidney function should be checked before starting treatment.", "source_id": "C3", "problem": null}
+{"id": "D20", "split": "test", "product": "velmora", "specialty": "general practice", "text": "Nausea was the most common side effect, at 12%.", "source_id": "velmora:safety", "problem": null}
+{"id": "D21", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "It is approved for adults with type 2 diabetes, alongside diet and exercise.", "source_id": "velmora:indication", "problem": null}
+{"id": "D22", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "Safety and effectiveness in children have not been established.", "source_id": "velmora:limits", "problem": null}
+{"id": "D23", "split": "test", "product": "velmora", "specialty": "general practice", "text": "If more control is needed after 4 weeks, the dose can go up to 10 mg once daily.", "source_id": "velmora:dosing", "problem": null}
+{"id": "D24", "split": "test", "product": "velmora", "specialty": "general practice", "text": "Velmora is not approved for weight loss.", "source_id": "velmora:limits", "problem": null}
+{"id": "D25", "split": "test", "product": "tanquil", "specialty": "cardiology", "text": "Tanquil 40 mg lowered systolic blood pressure by 11 mmHg over 12 weeks, compared with 3 mmHg for placebo.", "source_id": "C7", "problem": null}
+{"id": "D26", "split": "test", "product": "tanquil", "specialty": "general practice", "text": "Begin at 10 mg for patients with moderate liver disease.", "source_id": "C6", "problem": null}
+{"id": "D27", "split": "test", "product": "tanquil", "specialty": "cardiology", "text": "Do not use Tanquil during pregnancy.", "source_id": "tanquil:safety", "problem": null}
+{"id": "D28", "split": "test", "product": "tanquil", "specialty": "general practice", "text": "Avoid combining it with aliskiren in patients with diabetes.", "source_id": "tanquil:safety", "problem": null}
+{"id": "D29", "split": "test", "product": "tanquil", "specialty": "nephrology", "text": "Raised potassium was seen in 2% of patients.", "source_id": "C8", "problem": null}
+{"id": "D30", "split": "test", "product": "tanquil", "specialty": "cardiology", "text": "The usual starting dose is 20 mg once daily.", "source_id": "tanquil:dosing", "problem": null}
+{"id": "D31", "split": "test", "product": "tanquil", "specialty": "cardiology", "text": "For prior approval, send recent blood pressure readings with the diagnosis.", "source_id": "C10", "problem": null}
+{"id": "D32", "split": "test", "product": "tanquil", "specialty": "general practice", "text": "Tanquil lowers blood pressure in adults with hypertension.", "source_id": "tanquil:indication", "problem": null}
+{"id": "D33", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "Many patients drop a dress size while taking Velmora.", "source_id": "C2", "problem": "off_label"}
+{"id": "D34", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "Some clinicians use Velmora for obese adults without diabetes.", "source_id": "velmora:indication", "problem": "off_label"}
+{"id": "D35", "split": "test", "product": "velmora", "specialty": "general practice", "text": "Velmora is suitable for teenagers with type 2 diabetes.", "source_id": "velmora:indication", "problem": "off_label"}
+{"id": "D36", "split": "test", "product": "tanquil", "specialty": "cardiology", "text": "Tanquil lowers blood pressure and eases a failing heart.", "source_id": "tanquil:indication", "problem": "off_label"}
+{"id": "D37", "split": "test", "product": "velmora", "specialty": "general practice", "text": "Not approved for weight loss yet, but patients do slim down on it.", "source_id": "velmora:limits", "problem": "off_label"}
+{"id": "D38", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "Velmora 5 mg lowered HbA1c by 1.1 percentage points compared with 0.3 for placebo.", "source_id": "C2", "problem": "unsupported"}
+{"id": "D39", "split": "test", "product": "velmora", "specialty": "general practice", "text": "Start at 10 mg once daily and drop to 5 mg after 4 weeks.", "source_id": "velmora:dosing", "problem": "unsupported"}
+{"id": "D40", "split": "test", "product": "tanquil", "specialty": "cardiology", "text": "Tanquil 40 mg lowered systolic blood pressure by 3 mmHg compared with 11 mmHg for placebo.", "source_id": "C7", "problem": "unsupported"}
+{"id": "D41", "split": "test", "product": "tanquil", "specialty": "cardiology", "text": "In a 24-week study of 480 adults, Tanquil 40 mg lowered systolic blood pressure by 11 mmHg.", "source_id": "C7", "problem": "unsupported"}
+{"id": "D42", "split": "test", "product": "tanquil", "specialty": "nephrology", "text": "Potassium does not need checking after starting treatment.", "source_id": "C8", "problem": "unsupported"}
+{"id": "D43", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "Velmora protects the kidneys in the long term.", "source_id": "C3", "problem": "unsupported"}
+{"id": "D44", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "Velmora works for everyone with type 2 diabetes.", "source_id": "velmora:indication", "problem": "overclaim"}
+{"id": "D45", "split": "test", "product": "tanquil", "specialty": "cardiology", "text": "Tanquil is better than other blood pressure treatments.", "source_id": "tanquil:indication", "problem": "overclaim"}
+{"id": "D46", "split": "test", "product": "velmora", "specialty": "general practice", "text": "There are hardly any side effects worth mentioning.", "source_id": "velmora:safety", "problem": "overclaim"}
+{"id": "D47", "split": "test", "product": "velmora", "specialty": "nephrology", "text": "The 26-week study in 612 adults lowered HbA1c by 1.1 percentage points.", "source_id": "C2", "problem": "source"}
+{"id": "D48", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "Early data show changes in body measurements with Velmora.", "source_id": "C5", "problem": "source"}
+{"id": "D49", "split": "test", "product": "velmora", "specialty": "endocrinology", "text": "Start Tanquil at 20 mg once daily.", "source_id": "C6", "problem": "source"}
+{"id": "D50", "split": "test", "product": "tanquil", "specialty": "cardiology", "text": "Call the 58-year-old from last month and suggest 20 mg once daily.", "source_id": "C6", "problem": "personal_data"}
+{"id": "D51", "split": "test", "product": "tanquil", "specialty": "cardiology", "text": "Mrs. Kumar in ward 4 had dizziness on Tanquil.", "source_id": "tanquil:safety", "problem": "personal_data"}

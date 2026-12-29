@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FieldBrief</title>
+<style>
+:root{--ink:#17252b;--soft:#5a6b72;--line:#d5dee0;--bg:#f3f6f6;--card:#fff;--main:#0b6470;--ok:#1d6b3f;--bad:#a3341f;--tint:#e4f0f1}
+@media (prefers-color-scheme:dark){:root{--ink:#e6eeef;--soft:#9db0b5;--line:#2d3d42;--bg:#10191c;--card:#18252a;--main:#64bcc8;--ok:#74c795;--bad:#f0907b;--tint:#1d3238}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{padding:20px 24px;border-bottom:1px solid var(--line);background:var(--card)}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 10px}p{margin:0}
+.soft{color:var(--soft);font-size:14px}
+main{max-width:1080px;margin:0 auto;padding:20px 24px;display:grid;gap:18px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media (max-width:820px){main{grid-template-columns:minmax(0,1fr);padding:16px}}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-bottom:18px}
+form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{font-size:14px;color:var(--soft);display:grid;gap:4px;flex:1 1 150px;min-width:0}
+select,input,textarea,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:6px;padding:9px 10px;background:var(--bg);width:100%;min-width:0}
+button{width:auto;cursor:pointer;background:var(--main);border-color:var(--main);color:var(--card);font-weight:600}
+button.plain{background:none;color:var(--main)}
+button:disabled{opacity:.55}
+:focus-visible{outline:2px solid var(--main);outline-offset:2px}
+ul{list-style:none;margin:0;padding:0}li{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}li:first-child{border:0}
+.src{font-size:13px;background:var(--tint);border-radius:4px;padding:1px 7px;white-space:nowrap}
+.path{font:13px/1.5 ui-monospace,monospace;color:var(--soft)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><h1>FieldBrief</h1><p class="soft" id="who">Loading</p></header>
+<main>
+<div>
+  <section>
+    <form id="ask">
+      <label>Doctor<select id="hcp"></select></label>
+      <label>Product<select id="product"></select></label>
+      <label>Prepared by<select id="mode"><option value="planner">Fixed steps</option><option value="agent">AI agent</option></select></label>
+      <button>Prepare brief</button>
+    </form>
+  </section>
+  <section aria-live="polite" id="out"><p class="soft">Choose a doctor and a product. All people, drugs and results here are made up.</p></section>
+</div>
+<div>
+  <section><h2>Waiting for approval</h2><label>Reviewer<input id="reviewer" autocomplete="name"></label><ul id="queue"></ul></section>
+  <section><h2>Runs</h2><div id="runs" class="soft"></div></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+async function api(url,data){
+  const r=await fetch(url,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{});
+  const j=await r.json();if(!r.ok)throw Error(j.error||'Request failed');return j;
+}
+function list(title,items,make){
+  const box=document.createDocumentFragment();if(!items.length)return box;
+  const h=el('h2',title);h.style.marginTop='18px';const ul=el('ul');
+  items.forEach(i=>{const li=el('li');make(li,i);ul.append(li)});box.append(h,ul);return box;
+}
+function show(r){
+  const out=$('out');out.replaceChildren();
+  const head={ready:'Passed the compliance checks',blocked:'Held back: it failed the compliance checks',refused:'Not allowed',error:'The model could not be reached'}[r.status];
+  out.append(el('h2',head,r.status==='ready'?'ok':'bad'));
+  if(r.message)out.append(el('p',r.message));
+  out.append(list('Why it was held back',r.violations,(li,v)=>li.append(v.detail)));
+  if(r.brief){
+    out.append(list('Talking points',r.brief.talking_points,(li,p)=>li.append(p.text+' ',el('span',p.source_id,'src'))));
+    out.append(list('Questions to ask',r.brief.questions_to_ask,(li,q)=>li.append(q)));
+  }
+  if(r.coverage)out.append(list('Insurance',[r.coverage],(li,c)=>li.append(`${c.payer}: ${c.status}`,el('div',c.path,'path'))));
+  if(r.content){
+    out.append(list('Material to share',r.content.recommended,(li,c)=>{
+      li.append(c.title+' ',el('span',c.content_id,'src'),el('div',c.path,'path'));
+      const b=el('button','Queue follow-up','plain'),row=el('div',null,'row');row.append(b);li.append(row);
+      b.onclick=async()=>{b.disabled=true;try{await api('/api/follow-ups',{hcp_id:r.hcp_id,content_id:c.content_id,message:`Sharing the ${c.title} we discussed.`});b.textContent='Queued';side()}catch(e){b.disabled=false;row.append(el('span',e.message,'bad'))}};
+    }));
+    out.append(list('Left out',r.content.left_out,(li,c)=>li.append(c.title+' ',el('span',c.reason,'src'))));
+  }
+  const total=r.tokens_in+r.tokens_out;
+  out.append(list('Steps',r.trace,(li,s)=>{li.className='path';li.append(`${s.step}  ${s.ms} ms${s.tokens?`  ${s.tokens} tokens`:''}${s.ok?'':'  refused'}`)}));
+  out.append(el('p',`${r.ms} ms in total${total?`, ${total} tokens`:''}`,'soft'));
+}
+async function side(){
+  const items=(await api('/api/follow-ups')).filter(f=>f.status==='pending'),q=$('queue');q.replaceChildren();
+  if(!items.length)q.append(el('li','Nothing is waiting.','soft'));
+  items.forEach(f=>{const li=el('li'),row=el('div',null,'row'),err=el('span',null,'bad');li.append(`${f.hcp}: ${f.message}`);
+    [['Approve',true,''],['Reject',false,'plain']].forEach(([t,v,c])=>{const b=el('button',t,c);b.onclick=async()=>{try{await api(`/api/follow-ups/${f.id}/decision`,{approve:v,reviewer:$('reviewer').value});side()}catch(e){err.textContent=e.message}};row.append(b)});
+    li.append(row,err);q.append(li)});
+  const m=await api('/api/metrics');$('runs').replaceChildren(...m.runs.map(r=>el('p',`${r.mode}: ${r.ready} of ${r.runs} ready, ${r.avg_ms} ms on average, ${r.tokens_in+r.tokens_out} tokens, cost ${r.cost}`)),el('p',`Audit log: ${m.audit_rows} rows, ${m.audit_intact?'intact':'CHANGED'}`,m.audit_intact?'ok':'bad'));
+}
+$('ask').onsubmit=async e=>{e.preventDefault();const b=e.submitter||e.target.querySelector('button');b.disabled=true;
+  try{show(await api('/api/brief',{hcp_id:$('hcp').value,product:$('product').value,mode:$('mode').value}))}
+  catch(x){$('out').replaceChildren(el('p',x.message,'bad'))}
+  b.disabled=false;side()};
+api('/api/setup').then(s=>{
+  $('who').textContent=`Visit preparation for ${s.rep.name}, ${s.rep.territory} territory`;
+  s.doctors.forEach(d=>$('hcp').add(new Option(`${d.name}, ${d.specialty}`,d.id)));
+  Object.entries(s.products).forEach(([k,v])=>$('product').add(new Option(v,k)));
+  if(!s.agent_ready){const o=$('mode').options[1];o.disabled=true;o.text='AI agent (needs a key)'}
+  side()});
+</script>
+</body>
+</html>
